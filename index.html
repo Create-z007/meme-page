@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Landing Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="content">
+    <!-- Top-left quadrant: Water Ice X box -->
+    <a href="https://twitter.com" target="_blank" class="top-left-box">
+      <div class="x-box">
+        <span class="x-shape">X</span>
+      </div>
+    </a>
+
+    <!-- Top-right quadrant: Text animations -->
+    <div class="top-right-container">
+      <span class="top-right-text initial">At the Mercy of Devs</span>
+      <span class="top-right-text final">AtMoD</span>
+    </div>
+
+    <!-- Bottom-left quadrant: Phrase -->
+    <p class="bottom-left-text">
+      In a world where the System is rigged, only a few will survive, while the rest have an opportunity...
+      <span class="glow">THINK!</span>
+    </p>
+
+    <!-- Bottom-right quadrant: Play button with rocket -->
+    <div class="bottom-right-container">
+      <div class="interactive-box">
+        <span class="play-icon">▶</span>
+        <span class="become-dev">Become a Dev</span>
+        <span class="rocket-icon">🚀</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congratulations Pop-up -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <span class="popup-text">Congratulations, you are officially a Developer 👍😆</span>
+      <button class="copy-btn" onclick="copyContractAddress()">Copy Contract Address</button>
+    </div>
+  </div>
+
+  <script>
+    // Display the pop-up after clicking the play button
+    function showPopup() {
+      const popup = document.getElementById('popup');
+      popup.style.display = 'block';
+    }
+
+    // Copy contract address
+    function copyContractAddress() {
+      const contractAddress = "0xYourContractAddress";
+      navigator.clipboard.writeText(contractAddress)
+        .then(() => alert("Contract Address copied to clipboard!"))
+        .catch(err => console.error("Error copying text:", err));
+    }
+
+    // Event listener for triggering the pop-up
+    document.querySelector('.interactive-box').addEventListener('click', showPopup);
+  </script>
+</body>
+</html>
