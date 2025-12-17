@@ -1,0 +1,16 @@
+/* ===== ICONS INSIDE BOTTOM-RIGHT DEV BOX ===== */
+.bottom-right-container .play-icon,
+.bottom-right-container .rocket-icon {
+  display: inline-block;
+  line-height: 1;   /* prevent extra vertical spacing */
+  font-size: 1em;   /* inherit from container font size */
+  vertical-align: middle;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 600px) {
+  .bottom-right-container .play-icon,
+  .bottom-right-container .rocket-icon {
+    font-size: 1em;   /* scales with container font-size */
+  }
+}

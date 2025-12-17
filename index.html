@@ -2,67 +2,309 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meme Landing Page</title>
-  <link rel="stylesheet" href="style.css">
+  <title>AtMoD stack</title>
+
+  <style>
+    /* ---------- FONT ---------- */
+    @font-face {
+      font-family: 'Gliker';
+      src: url('gliker-blackextracondensed-webfont.woff2') format('woff2'),
+           url('gliker-blackextracondensed-webfont.woff') format('woff');
+      font-weight: 900;
+      font-style: normal;
+    }
+
+    /* ---------- TOKENS ---------- */
+    :root {
+      --x-shift: 4rem;
+      --cycle: 8s;
+      --rise: 120px;
+    }
+
+    /* ---------- RESET ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;font-family:sans-serif}
+    body{
+      background:url('Images/AtMoD.png') center/cover no-repeat;
+      overflow:hidden;
+    }
+
+    /* ---------- TOP-RIGHT TEXT ---------- */
+    .top-right-container{
+      position:absolute;
+      top:20%; right:10%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      transform:translateX(var(--x-shift));
+      isolation:isolate; z-index:10;
+    }
+    .subtitle{
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      font-family:'Gliker',sans-serif;
+      font-weight:900;
+      font-size:clamp(1.5rem,4vw,3rem);
+      background:linear-gradient(90deg,#000,#fff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      z-index:2;
+      animation:phraseVanish var(--cycle) ease-in-out infinite,
+                shake .35s steps(2,end) infinite;
+    }
+    .title{
+      font-family:'Gliker',sans-serif;
+      font-weight:900;
+      font-size:clamp(6rem,14vw,12.5rem);
+      line-height:.95;
+      background:linear-gradient(90deg,#000,#fff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      z-index:1; opacity:0;
+      transform:translateY(var(--rise));
+      animation:titleRise var(--cycle) ease-in-out infinite;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes phraseVanish{
+      0%{opacity:0} 10%{opacity:1} 40%{opacity:1} 50%{opacity:0;transform:scale(.98)} 100%{opacity:0}
+    }
+    @keyframes titleRise{
+      0%,50%{opacity:0;transform:translateY(var(--rise))} 60%{opacity:1;transform:translateY(0)} 80%{opacity:1;transform:translateY(0)} 90%{opacity:0;transform:translateY(var(--rise))} 100%{opacity:0;transform:translateY(var(--rise))}
+    }
+    @keyframes shake{
+      0%{transform:translate(-1px,-1px) rotate(-.3deg)} 25%{transform:translate(1px,0) rotate(.3deg)} 50%{transform:translate(0,1px) rotate(-.2deg)} 75%{transform:translate(-1px,1px) rotate(.2deg)} 100%{transform:translate(1px,-1px) rotate(.3deg)}
+    }
+
+    /* ===== BOTTOM-LEFT PHRASE ===== */
+    .think-phrase{
+      position:absolute;
+      bottom:2rem; left:2rem;
+      max-width:520px;
+      font-family:Canva, sans-serif;
+      font-size:25px;
+      font-style:italic;
+      color:#fff;
+      line-height:1.35;
+      text-shadow:0 2px 4px rgba(0,0,0,.5);
+      z-index:5;
+    }
+    .think-phrase .glow{
+      display:inline-block;
+      font-weight:700;
+      color:#fff;
+      text-shadow:0 0 4px #fff, 0 0 8px #fff, 0 0 16px #0ff, 0 0 24px #0ff;
+      animation:glowPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes glowPulse{
+      50%{text-shadow:0 0 6px #fff, 0 0 12px #fff, 0 0 24px #0ff, 0 0 36px #0ff;}
+    }
+
+    /* ===== ICE-BOXES (top-right) ===== */
+    .x-box-svg{
+      position:absolute;
+      top:20%;
+      left:calc((10% - 4rem) + 5cm);
+      width:90px; height:90px;
+      cursor:pointer;
+      transition:transform .2s, filter .2s;
+      filter:drop-shadow(0 0 0 rgba(160,220,255,0));
+      animation:icePulse 3.5s ease-in-out infinite, pulseGlowX 2.5s ease-in-out infinite;
+      z-index:5;
+    }
+    .x-box-svg:hover{
+      transform:scale(1.08);
+      filter:drop-shadow(0 0 36px rgba(180,235,255,.9));
+    }
+    .x-box-svg.clone{
+      top:calc(20% + 8cm);
+      animation-delay:1.75s;
+    }
+    @keyframes icePulse{
+      0%{filter:drop-shadow(0 0 0 rgba(160,220,255,0));}
+      50%{filter:drop-shadow(0 0 26px rgba(160,220,255,.55));}
+      100%{filter:drop-shadow(0 0 0 rgba(160,220,255,0));}
+    }
+    @keyframes pulseGlowX {
+      0%, 100% { filter: drop-shadow(0 0 6px #0ff) drop-shadow(0 0 12px #0ff); }
+      50% { filter: drop-shadow(0 0 12px #0ff) drop-shadow(0 0 24px #0ff); }
+    }
+
+    /* ===== BOTTOM-RIGHT PLAY BUTTON BOX ===== */
+    .bottom-right-container{
+      position:absolute;
+      bottom:2rem; /* original value */
+      right:calc(2rem + 2.5cm);
+      transform: translateY(-0.5cm); /* moved up by 0.5cm */
+      background:#fff;
+      padding:0.5rem 1rem;
+      border-radius:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:0.5rem;
+      font-family:'Gliker',sans-serif;
+      font-size:38px;
+      cursor:pointer;
+      z-index:5;
+      animation: pulseGlowPlay 2.5s ease-in-out infinite;
+    }
+    .bottom-right-container .play-icon{
+      font-size:38px;
+    }
+    .bottom-right-container .rocket-icon{
+      font-size:42px;
+      line-height:1;
+    }
+    @keyframes pulseGlowPlay {
+      0%, 100% { box-shadow: 0 0 8px #0ff, 0 0 16px #0ff; }
+      50% { box-shadow: 0 0 16px #0ff, 0 0 32px #0ff; }
+    }
+
+    /* ===== POP-UP MODAL ===== */
+    .modal-bg {
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      display:flex; justify-content:center; align-items:center;
+      background:rgba(255, 255, 255, 0.15);
+      backdrop-filter:blur(6px);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity 0.4s ease;
+      z-index:50;
+    }
+    .modal-bg.show {
+      opacity:1;
+      pointer-events:auto;
+    }
+    .modal-box {
+      background: rgba(255, 228, 200, 0.3);
+      border-radius: 16px;
+      padding: 2rem 3rem;
+      text-align:center;
+      font-family:'Gliker',sans-serif;
+      font-size:32px;
+      color:#000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      opacity:0;
+      transition: opacity 0.5s ease;
+    }
+    .modal-box.show {
+      opacity:1;
+    }
+    .modal-box button {
+      margin-top:1.5rem;
+      font-size:24px;
+      padding:0.5rem 1.2rem;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      background:#0ff;
+      color:#000;
+      font-weight:bold;
+    }
+
+    /* ---------- MOBILE RESPONSIVENESS ---------- */
+    @media screen and (max-width: 600px) {
+      .x-box-svg, .x-box-svg.clone {
+        width: 60px;
+        height: 60px;
+        left: auto;
+        right: 10px;
+        top: auto;
+      }
+
+      .bottom-right-container {
+        font-size: 28px;
+        padding: 0.4rem 0.8rem;
+        gap: 0.3rem;
+        bottom: 1rem;
+        right: 1rem;
+        transform: translateY(-0.5cm); /* keep the same offset on mobile */
+      }
+
+      .title {
+        font-size: clamp(4rem, 12vw, 8rem);
+      }
+
+      .subtitle {
+        font-size: clamp(1rem, 3vw, 2rem);
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-  <div class="content">
-    <!-- Top-left quadrant: Water Ice X box -->
-    <a href="https://twitter.com" target="_blank" class="top-left-box">
-      <div class="x-box">
-        <span class="x-shape">X</span>
-      </div>
-    </a>
-
-    <!-- Top-right quadrant: Text animations -->
-    <div class="top-right-container">
-      <span class="top-right-text initial">At the Mercy of Devs</span>
-      <span class="top-right-text final">AtMoD</span>
-    </div>
-
-    <!-- Bottom-left quadrant: Phrase -->
-    <p class="bottom-left-text">
-      In a world where the System is rigged, only a few will survive, while the rest have an opportunity...
-      <span class="glow">THINK!</span>
-    </p>
-
-    <!-- Bottom-right quadrant: Play button with rocket -->
-    <div class="bottom-right-container">
-      <div class="interactive-box">
-        <span class="play-icon">▶</span>
-        <span class="become-dev">Become a Dev</span>
-        <span class="rocket-icon">🚀</span>
-      </div>
-    </div>
+  <div class="top-right-container">
+    <div class="subtitle">At the Mercy of Devs</div>
+    <div class="title">AtMoD</div>
   </div>
 
-  <!-- Congratulations Pop-up -->
-  <div id="popup" class="popup">
-    <div class="popup-content">
-      <span class="popup-text">Congratulations, you are officially a Developer 👍😆</span>
-      <button class="copy-btn" onclick="copyContractAddress()">Copy Contract Address</button>
+  <!-- bottom-left phrase -->
+  <p class="think-phrase">
+    In a world where the System is rigged, only a few will survive, while the rest have an opportunity... <span class="glow">THINK!</span>
+  </p>
+
+  <!-- top-right ice boxes -->
+ <a href="https://twitter.com/atMoDCoin" target="_blank" rel="noopener noreferrer" title="Visit our Twitter">
+  <svg class="x-box-svg" viewBox="0 0 100 100">
+    <rect x="0" y="0" width="100" height="100" rx="22" ry="22" fill="#D6F1FF"/>
+    <line x1="30" y1="30" x2="70" y2="70" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+    <line x1="70" y1="30" x2="30" y2="70" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  </svg>
+</a>
+
+ <a href="https://dexscreener.com/solana/YOUR_TOKEN_MINT_ADDRESS" target="_blank" rel="noopener noreferrer" title="View Chart">
+  <svg class="x-box-svg clone" viewBox="0 0 100 100">
+    <rect x="0" y="0" width="100" height="100" rx="22" ry="22" fill="#D6F1FF"/>
+    <rect x="25" y="50" width="10" height="25" fill="#000" rx="2"/>
+    <rect x="45" y="40" width="10" height="35" fill="#000" rx="2"/>
+    <rect x="65" y="30" width="10" height="45" fill="#000" rx="2"/>
+  </svg>
+</a>
+
+  <!-- bottom-right play button box -->
+  <div class="bottom-right-container" id="playBtn">
+    <span class="play-icon">▶️</span>
+    <span>Become a Dev</span>
+    <span class="rocket-icon">🚀</span>
+  </div>
+
+  <!-- modal pop-up -->
+  <div class="modal-bg" id="modal">
+    <div class="modal-box" id="modalBox">
+      Congratulations, you are officially a Developer 👍😂
+      <br>
+      <button id="copyBtn">COPY CA/COIN ADDRESS</button>
     </div>
   </div>
 
   <script>
-    // Display the pop-up after clicking the play button
-    function showPopup() {
-      const popup = document.getElementById('popup');
-      popup.style.display = 'block';
-    }
+    const playBtn = document.getElementById('playBtn');
+    const modal = document.getElementById('modal');
+    const modalBox = document.getElementById('modalBox');
+    const copyBtn = document.getElementById('copyBtn');
 
-    // Copy contract address
-    function copyContractAddress() {
-      const contractAddress = "0xYourContractAddress";
-      navigator.clipboard.writeText(contractAddress)
-        .then(() => alert("Contract Address copied to clipboard!"))
-        .catch(err => console.error("Error copying text:", err));
-    }
+    playBtn.addEventListener('click', () => {
+      modal.classList.add('show');
+      modalBox.classList.add('show');
 
-    // Event listener for triggering the pop-up
-    document.querySelector('.interactive-box').addEventListener('click', showPopup);
+      setTimeout(() => {
+        modal.classList.remove('show');
+        modalBox.classList.remove('show');
+      }, 4000); // 4 seconds fade
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const caAddress = "8hmFgiKHjgPaFvntHqj2bLm1JAP11V6Fxkm6Tekepump"; // replace with actual
+      navigator.clipboard.writeText(caAddress).then(() => {
+        copyBtn.textContent = "COPIED!";
+        setTimeout(() => { copyBtn.textContent = "COPY CA/COIN ADDRESS"; }, 2000);
+      });
+    });
   </script>
 </body>
 </html>
